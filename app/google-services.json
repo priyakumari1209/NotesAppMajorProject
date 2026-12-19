@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "787609574642",
+    "firebase_url": "https://notesnest-app-default-rtdb.firebaseio.com",
+    "project_id": "notesnest-app",
+    "storage_bucket": "notesnest-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:787609574642:android:73327f916092783857046b",
+        "android_client_info": {
+          "package_name": "com.priya.NotesNest"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "787609574642-ri3pfeqei3mcoboka870jfms2e97grn3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMUZw26f523HhWM1dZZPwEv03_JBgIw1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "787609574642-7vlqdk0638pujejhone4lnvb81rsia3i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/loginLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:isScrollContainer="true"
+    android:scrollbarStyle="outsideOverlay">
+
+    <LinearLayout
+        android:id="@+id/main_linear_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="@dimen/padding_16"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/profile_layout"
+                android:layout_width="@dimen/size_120"
+                android:layout_height="@dimen/size_120"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                app:cardCornerRadius="@dimen/radius_60"
+                app:cardElevation="@dimen/elevation_4">
+
+                <ImageView
+                    android:id="@+id/profile_image_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/text_profile_image"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_profile" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Instagram style add button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/upload_image_button"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/text_upload_image"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorPrimary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="@dimen/elevation_4"
+                app:strokeColor="?android:attr/colorBackground"
+                app:strokeWidth="3dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_add"
+                    app:tint="?attr/colorSecondary" />
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+        <!-- Header -->
+        <TextView
+            android:id="@+id/header_title_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_6"
+            android:text="@string/text_hey_login_now"
+            android:textColor="@color/tabSelectedTextColor"
+            android:textSize="@dimen/text_48"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4">
+
+            <TextView
+                android:id="@+id/old_user_text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_i_am_an_old_user"
+                android:textColor="@drawable/selector_tab_text_color"
+                android:textSize="@dimen/text_16"
+                android:textStyle="bold|normal" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margin_4"
+                android:text="@string/text_slash"
+                android:textColor="@drawable/selector_tab_text_color"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/go_to_signup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_create_new"
+                android:textColor="?attr/tabTextColor"
+                android:textSize="@dimen/text_16"
+                android:textStyle="bold|normal" />
+        </LinearLayout>
+
+        <!-- Username (signup only) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/edit_text_user_name_layout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4"
+            android:visibility="gone"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/user_name_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/text_user_name"
+                android:inputType="text"
+                android:imeOptions="actionNext"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Email -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/loginEmailLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/login_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/text_email"
+                android:inputType="textEmailAddress"
+                android:imeOptions="actionNext"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Password -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/loginPasswordLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4"
+            app:boxBackgroundMode="outline"
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/login_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/text_password"
+                android:inputType="textPassword"
+                android:imeOptions="actionNext"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Forgot Password -->
+        <TextView
+            android:id="@+id/forgot_password_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_4"
+            android:gravity="end"
+            android:padding="@dimen/padding_4"
+            android:text="@string/text_forgot_password"
+            android:textColor="?attr/tabTextColor"
+            android:textSize="@dimen/text_14" />
+
+        <!-- Confirm Password (signup only) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/confirm_password_layout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4"
+            android:visibility="gone"
+            app:boxBackgroundMode="outline"
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/confirm_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/text_confirm_password"
+                android:inputType="textPassword"
+                android:imeOptions="actionDone"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/errorTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10"
+            android:textColor="@color/google_red"
+            android:textSize="@dimen/text_14"
+            android:visibility="gone" />
+
+        <!-- Login Button -->
+        <com.example.NotesNest.SingleColorRunningBorderLayout
+            android:id="@+id/login_border_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_6"
+            android:padding="@dimen/padding_4"
+            android:layout_marginVertical="@dimen/margin_10">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/login_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/text_login"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorSecondary" />
+        </com.example.NotesNest.SingleColorRunningBorderLayout>
+
+        <!-- Google Sign-In Button with Spinner -->
+        <com.example.NotesNest.AnimatedRunningBorderLayout
+            android:id="@+id/google_border_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_6"
+            android:padding="@dimen/padding_4"
+            android:layout_marginBottom="@dimen/margin_6">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/google_sign_in_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/text_continue_with_google"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorSecondary"
+                app:icon="@drawable/ic_google"
+                app:iconGravity="textStart"
+                app:iconTint="@null" />
+        </com.example.NotesNest.AnimatedRunningBorderLayout>
+
+        <LinearLayout
+            android:id="@+id/termsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_10"
+            android:layout_marginTop="@dimen/margin_10"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/termsTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/msg_by_continuing"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_12" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
